@@ -2,7 +2,7 @@
 
 **Autores:** Johannes y Andres  
 **Dominio:** Sistema de Gestión de Terminal de Buses  
-**Tecnologías:** Java 17 (Modular), JavaFX 17 (FXML + CSS), MySQL 8 (JDBC), Maven
+**Tecnologías:** Java 17 (Modular), JavaFX 17 (FXML + CSS), MySQL 8 (JDBC), Mavenn
 
 ---
 
