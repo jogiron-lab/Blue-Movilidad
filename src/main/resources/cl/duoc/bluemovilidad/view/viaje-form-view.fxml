@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.bluemovilidad.controller.ViajeFormController"
+      stylesheets="@styles.css" prefWidth="540">
+    <padding>
+        <Insets top="20" right="22" bottom="20" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Programar Viaje" styleClass="title-label"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="145" prefWidth="155"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Modalidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Bus Asignado" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <HBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <ComboBox fx:id="cmbBus" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnNuevoBus" text="+ Bus" onAction="#handleAbrirBuses"/>
+        </HBox>
+
+        <Label text="Origen" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtOrigen" promptText="Ej: Santiago"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Destino" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDestino" promptText="Ej: Valparaíso, Concepción..."
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de Salida" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFechaSalida" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Precio Base ($)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecioBase" promptText="Ej: 12000"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Pasajeros Vendidos" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPasajeros" promptText="Ej: 28"
+                   GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <VBox fx:id="panelRegional" spacing="10" styleClass="card-section">
+        <Label text="Detalles Servicio Regional" styleClass="subtitle-label"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="145" prefWidth="155"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Paradas Intermedias" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtParadas" promptText="Ej: 3"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Equipaje Extra" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="chkEquipajeExtra" text="Habilitar equipaje extra (+$2.500)"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <VBox fx:id="panelInterurbano" spacing="10" styleClass="card-section">
+        <Label text="Detalles Servicio Interurbano" styleClass="subtitle-label"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="145" prefWidth="155"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Distancia (km)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtKilometros" promptText="Ej: 500"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Categoría Asiento" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="chkServicioCama" text="Salón Cama (+$8.000)"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Servicio a Bordo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="chkIncluyeRefrigerio" text="Incluye refrigerio (+$2.500)"
+                      selected="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Label fx:id="lblError" styleClass="error-label" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8">
+        <Button text="Cancelar" onAction="#handleCancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar Viaje" onAction="#handleGuardar"
+                styleClass="button-primary"/>
+    </HBox>
+</VBox>
+
